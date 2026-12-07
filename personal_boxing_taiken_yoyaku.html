@@ -310,6 +310,8 @@ const PRODUCTS = {
   }
 };
 
+// 長尾は午前中は対応不可（この時刻より前の枠は「満」表示）。変更する時はこの数字だけ直す
+const NAGAO_PM_START=12;
 let holidays={};
 fetch('https://holidays-jp.github.io/api/v1/date.json')
 .then(r=>r.json())
@@ -413,7 +415,7 @@ btn.textContent=slot.label+'\n定休日';
 btn.classList.add('closed');
 btn.style.whiteSpace='pre-line';
 btn.disabled=true;
-}else if(slot.full){
+}else if(slot.full||(selectedTrainer==='nagao'&&parseInt(slot.label,10)<NAGAO_PM_START)){
 btn.textContent=slot.label+'\n満';
 btn.classList.add('full');
 btn.style.whiteSpace='pre-line';
